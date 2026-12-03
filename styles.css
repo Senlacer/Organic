@@ -321,3 +321,9 @@ a, button {
 /* landing.html 購物車固定連結 */
 #cart-nav-link{text-decoration:none;transition:all .3s;}
 #cart-nav-link:hover{box-shadow:0 4px 16px rgba(92,74,60,.2)!important;}
+
+/* 聖誕連結：醒目紅色膠囊 */
+.navlinks a.nav-xmas{background:linear-gradient(180deg,#DD403A,#B01E22);color:#FFF4CC!important;opacity:1!important;font-weight:600;padding:7px 16px;border-radius:22px;border:1px solid #F0D58E;box-shadow:0 3px 10px rgba(176,30,34,.3);white-space:nowrap;letter-spacing:.02em;}
+.navlinks a.nav-xmas:hover{filter:brightness(1.08);}
+.navlinks a.nav-xmas::after{display:none;}
+@media (max-width:1000px){.navlinks a.nav-xmas{width:auto;margin:10px 24px;padding:13px 18px;text-align:center;}}
