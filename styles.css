@@ -25,7 +25,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:18px 3
 .nav-toggle.active span:nth-child(2){opacity:0;}
 .nav-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 
-@media (max-width:860px){
+@media (max-width:1000px){
   nav{position:relative;}
   .nav-toggle{display:flex;}
   .navlinks{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--linen);border-bottom:1px solid rgba(43,52,36,.08);box-shadow:0 12px 24px rgba(43,34,20,.1);padding:6px 0;}
