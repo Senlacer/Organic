@@ -1,3 +1,10 @@
+window.XMAS_PROMO = {
+  start: '2026-12-05T00:00:00+08:00',
+  end:   '2026-12-25T23:59:59.999+08:00',
+  threshold: 3000,
+  off: 500
+};
+
 class ShoppingCart {
   constructor() {
     this.items = [];
@@ -36,6 +43,53 @@ class ShoppingCart {
 
   getTotal() {
     return this.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  }
+
+  // 聖誕活動：12/5 00:00 ～ 12/25 23:59（台灣時間）單筆滿 $3,000 現折 $500
+  promoState() {
+    const p = window.XMAS_PROMO;
+    const now = Date.now();
+    if (now < new Date(p.start).getTime()) return 'before';
+    if (now > new Date(p.end).getTime()) return 'ended';
+    return 'active';
+  }
+
+  getDiscount() {
+    const p = window.XMAS_PROMO;
+    if (this.promoState() !== 'active') return 0;
+    return this.getTotal() >= p.threshold ? p.off : 0;
+  }
+
+  getPayable() {
+    return this.getTotal() - this.getDiscount();
+  }
+
+  // 更新側欄「總計」與折扣提示（各頁共用）
+  renderTotals() {
+    const totalEl = document.getElementById('total-price');
+    if (!totalEl) return;
+    const box = totalEl.closest('p');
+    let line = document.getElementById('cart-discount-line');
+    if (!line && box) {
+      line = document.createElement('p');
+      line.id = 'cart-discount-line';
+      line.style.cssText = 'font-size:.85rem;text-align:right;margin:0 0 6px;color:#B97A5A;';
+      box.parentNode.insertBefore(line, box);
+    }
+    const p = window.XMAS_PROMO;
+    const gross = this.getTotal();
+    const disc = this.getDiscount();
+    totalEl.textContent = (gross - disc).toLocaleString();
+    if (!line) return;
+    if (gross === 0) { line.style.display = 'none'; return; }
+    line.style.display = 'block';
+    if (disc > 0) {
+      line.innerHTML = '🎄 聖誕滿額現折：原價 NT$' + gross.toLocaleString() + '，現折 −NT$' + disc;
+    } else if (this.promoState() === 'active') {
+      line.innerHTML = '🎄 聖誕優惠：再選 NT$' + (p.threshold - gross).toLocaleString() + ' 即可現折 $' + p.off;
+    } else {
+      line.style.display = 'none';
+    }
   }
 
   saveCart() {

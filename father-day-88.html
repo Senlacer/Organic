@@ -383,7 +383,7 @@ function renderCartSidebar(){
     var con=document.getElementById('cart-items-sidebar');
     var tot=document.getElementById('total-price');
     if(!con)return;
-    if(!items.length){con.innerHTML='<p style="text-align:center;color:var(--sage);padding:40px 20px;">購物車為空</p>';if(tot)tot.textContent='0';return;}
+    if(!items.length){con.innerHTML='<p style="text-align:center;color:var(--sage);padding:40px 20px;">購物車為空</p>';if(tot)tot.textContent='0'; window.cart.renderTotals();return;}
     var html='<div style="max-height:55vh;overflow-y:auto;padding:0 20px;">';
     items.forEach(function(item,i){
         var sub=item.price*item.quantity;
@@ -400,7 +400,7 @@ function renderCartSidebar(){
     });
     html+='</div>';
     con.innerHTML=html;
-    if(tot)tot.textContent=window.cart.getTotal().toLocaleString();
+    window.cart.renderTotals();
 }
 </script>
 </body>
